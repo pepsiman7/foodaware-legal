@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penghapusan Akun — FoodAware</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #5b7db1;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    p, li {
+      font-size: 15px;
+      color: #374151;
+    }
+    ol, ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    .warning {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Penghapusan Akun &amp; Data FoodAware</h1>
+      <p class="meta">Panduan resmi penghapusan akun untuk pengguna aplikasi FoodAware &bull; <a href="privacy-policy.html">Lihat Kebijakan Privasi</a></p>
+    </header>
+
+    <section>
+      <h2>Cara 1: Hapus Akun Langsung di Dalam Aplikasi (Instan)</h2>
+      <p>Anda dapat menghapus akun dan seluruh data Anda secara langsung tanpa perlu menunggu persetujuan:</p>
+      <ol>
+        <li>Buka aplikasi <strong>FoodAware</strong> dan masuk ke akun Anda.</li>
+        <li>Buka tab <strong>Profil</strong> di menu bawah.</li>
+        <li>Pilih menu <strong>Kata Sandi &amp; Keamanan</strong>, lalu pilih <strong>Hapus Akun</strong>.</li>
+        <li>Masukkan kata sandi akun Anda untuk verifikasi keamanan, lalu pilih <strong>Hapus Permanen</strong>.</li>
+      </ol>
+      <div class="warning">
+        <strong>Perhatian:</strong> Penghapusan akun bersifat permanen. Setelah dikonfirmasi, seluruh data Anda akan langsung dihapus dan tidak dapat dipulihkan.
+      </div>
+    </section>
+
+    <section>
+      <h2>Cara 2: Permintaan Hapus Akun melalui Email (Jika Aplikasi Sudah Dihapus)</h2>
+      <p>
+        Jika Anda sudah menghapus (uninstall) aplikasi FoodAware atau mengalami kendala saat masuk ke akun,
+        Anda dapat mengajukan permintaan penghapusan akun melalui email ke:
+      </p>
+      <p>
+        <strong>Publisher: SI24A Developer</strong><br />
+        <strong>arnoldrambing2024@gmail.com</strong>
+      </p>
+      <p>Sertakan informasi berikut pada email Anda:</p>
+      <ul>
+        <li><strong>Subjek:</strong> Permintaan Hapus Akun FoodAware</li>
+        <li><strong>Alamat Email Akun:</strong> Email yang terdaftar di aplikasi FoodAware</li>
+      </ul>
+      <p>Kami akan memproses permintaan penghapusan akun dan data Anda maksimal dalam waktu <strong>7 hari kerja</strong> setelah verifikasi kepemilikan email selesai.</p>
+    </section>
+
+    <section>
+      <h2>Data yang Akan Dihapus</h2>
+      <p>Ketika akun Anda dihapus, seluruh data berikut akan dihapus secara permanen dari sistem kami:</p>
+      <ul>
+        <li>Akun autentikasi (email, User ID, dan kredensial) pada Firebase Authentication.</li>
+        <li>Data profil pengguna (nama lengkap, foto profil) dan pengaturan aplikasi di database Supabase.</li>
+        <li>Seluruh daftar stok bahan makanan beserta catatannya.</li>
+        <li>Seluruh file foto profil dan foto bahan makanan yang pernah Anda unggah ke penyimpanan cloud (Supabase Storage).</li>
+        <li>Seluruh jadwal pengingat kedaluwarsa lokal pada perangkat (jika dihapus dari dalam aplikasi).</li>
+      </ul>
+      <p><strong>Data yang disimpan setelah penghapusan:</strong> Tidak ada data pribadi yang dipertahankan setelah proses penghapusan selesai.</p>
+    </section>
+
+    <footer>
+      &copy; 2026 FoodAware &bull; <a href="privacy-policy.html">Kebijakan Privasi</a>
+    </footer>
+  </div>
+</body>
+</html>

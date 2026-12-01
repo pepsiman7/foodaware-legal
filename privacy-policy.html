@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebijakan Privasi — FoodAware</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #5b7db1;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+    nav {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    nav a:hover { text-decoration: underline; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 15px;
+      color: #374151;
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    .highlight {
+      background: #f3f4f6;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Kebijakan Privasi FoodAware</h1>
+      <p class="meta">Terakhir diperbarui: 27 November 2026 &bull; Berlaku untuk aplikasi Android FoodAware</p>
+      <nav>
+        <a href="#data">Data yang Dikumpulkan</a>
+        <a href="#permissions">Izin Perangkat</a>
+        <a href="#third-party">Layanan Pihak Ketiga</a>
+        <a href="delete-account.html">Penghapusan Akun &amp; Data</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>1. Pendahuluan</h2>
+      <p>
+        <strong>FoodAware</strong> adalah aplikasi manajemen stok bahan makanan pribadi yang membantu pengguna
+        mencatat inventaris bahan makanan, memantau tanggal kedaluwarsa, dan menemukan rekomendasi resep.
+        Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan, dan menghapus
+        informasi Anda saat menggunakan aplikasi FoodAware.
+      </p>
+    </section>
+
+    <section id="data">
+      <h2>2. Informasi yang Kami Kumpulkan</h2>
+      <p>Kami hanya mengumpulkan data yang Anda berikan secara langsung untuk menjalankan fitur inti aplikasi:</p>
+      <ul>
+        <li><strong>Informasi Akun:</strong> Nama lengkap, alamat email, kata sandi (terenkripsi), dan pengenal unik pengguna (User ID).</li>
+        <li><strong>Konten Pengguna (Data Stok):</strong> Nama bahan makanan, jumlah, satuan, kategori, lokasi penyimpanan, tanggal beli, tanggal kedaluwarsa, status konsumsi, dan catatan pribadi.</li>
+        <li><strong>Foto Bahan Makanan (Opsional):</strong> Gambar yang Anda pilih dari kamera atau galeri untuk melampirkan foto pada item stok makanan.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Bagaimana Kami Menggunakan Data Anda</h2>
+      <ul>
+        <li>Membuat, mengautentikasi, dan mengelola akun pengguna Anda.</li>
+        <li>Menyimpan dan menyinkronkan daftar stok bahan makanan serta foto milik Anda secara privat.</li>
+        <li>Menjadwalkan pengingat lokal di perangkat sebelum bahan makanan mendekati tanggal kedaluwarsa.</li>
+        <li>Menampilkan rekomendasi resep yang relevan berdasarkan stok bahan yang Anda miliki.</li>
+      </ul>
+      <div class="highlight">
+        FoodAware <strong>tidak</strong> menampilkan iklan pihak ketiga dan <strong>tidak pernah</strong> menjual,
+        menyewakan, atau membagikan data pribadi Anda untuk tujuan pemasaran atau pelacakan lintas aplikasi.
+      </div>
+    </section>
+
+    <section id="permissions">
+      <h2>4. Izin Perangkat yang Diminta</h2>
+      <ul>
+        <li><strong>Kamera &amp; Galeri Foto:</strong> Bersifat opsional, hanya digunakan saat Anda memilih untuk mengambil atau mengunggah foto profil atau foto bahan makanan.</li>
+        <li><strong>Notifikasi:</strong> Bersifat opsional, digunakan untuk menampilkan pengingat kedaluwarsa yang dijadwalkan secara lokal di perangkat Anda (tanpa push notification dari server).</li>
+      </ul>
+    </section>
+
+    <section id="third-party">
+      <h2>5. Layanan Pihak Ketiga &amp; Keamanan Data</h2>
+      <p>FoodAware menggunakan penyedia infrastruktur tepercaya untuk menyimpan dan memproses data secara aman:</p>
+      <ul>
+        <li><strong>Google Firebase Authentication:</strong> Mengelola registrasi, login, reset kata sandi, dan verifikasi identitas akun.</li>
+        <li><strong>Supabase (PostgreSQL &amp; Private Storage):</strong> Menyimpan data profil, daftar stok makanan, dan foto bahan makanan secara privat dengan kebijakan akses berbasis identitas pengguna (Row-Level Security).</li>
+      </ul>
+      <p>
+        Seluruh pengiriman data antara aplikasi FoodAware dan server dilakukan melalui koneksi terenkripsi (HTTPS/TLS).
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Retensi &amp; Penghapusan Data</h2>
+      <p>
+        Data Anda disimpan selama akun Anda aktif. Anda dapat menghapus akun dan seluruh data Anda secara permanen
+        kapan saja langsung melalui aplikasi pada menu <strong>Profil &rarr; Kata Sandi &amp; Keamanan &rarr; Hapus Akun</strong>.
+      </p>
+      <p>
+        Saat akun dihapus, seluruh data berikut akan dihapus secara permanen dan tidak dapat dipulihkan:
+        akun autentikasi Firebase, profil pengguna, pengaturan akun, daftar stok bahan makanan, serta seluruh foto
+        yang diunggah ke penyimpanan cloud.
+      </p>
+      <p>
+        Untuk panduan lengkap atau permintaan penghapusan akun melalui web, silakan kunjungi halaman
+        <a href="delete-account.html">Penghapusan Akun FoodAware</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Privasi Anak</h2>
+      <p>
+        FoodAware tidak ditujukan untuk anak-anak di bawah usia 13 tahun. Kami tidak secara sengaja mengumpulkan
+        informasi pribadi dari anak-anak di bawah usia 13 tahun. Jika Anda mengetahui adanya data anak di bawah
+        usia tersebut yang terdaftar, hubungi kami agar kami segera menghapusnya.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Perubahan Kebijakan &amp; Kontak</h2>
+      <p>
+        Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Perubahan akan ditampilkan pada halaman ini
+        dengan tanggal pembaruan terbaru.
+      </p>
+      <p>
+        Jika Anda memiliki pertanyaan mengenai Kebijakan Privasi ini, silakan hubungi pengembang FoodAware melalui email:<br />
+        <strong>Publisher: SI24A Developer</strong><br />
+        <strong>arnoldrambing2024@gmail.com</strong>
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 FoodAware. Seluruh hak cipta dilindungi.
+    </footer>
+  </div>
+</body>
+</html>
