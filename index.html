@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebijakan Privasi — FoodAware</title>
+  <meta name="description" content="Kebijakan Privasi resmi aplikasi Android FoodAware oleh SI24A Developer." />
+  <link rel="icon" type="image/png" href="foodaware-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8f7f4;
+      --ink: #161615;
+      --ink-body: #33322f;
+      --ink-secondary: #62605a;
+      --ink-muted: #8a8780;
+      --rule: #e7e4dc;
+      --accent: #9a7230;
+      --accent-soft: #f5efe3;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink-body);
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .site-nav a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .site-nav a:hover {
+      color: var(--ink);
+    }
+    .site-nav a.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    /* Page layout */
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 24px 88px;
+    }
+
+    .doc-header {
+      max-width: 680px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 44px;
+    }
+    .doc-header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.2vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .doc-meta {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 640px);
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* Sticky table of contents */
+    .toc {
+      position: sticky;
+      top: 84px;
+    }
+    .toc-title {
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+    .toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 1px solid var(--rule);
+    }
+    .toc li {
+      margin: 0;
+    }
+    .toc a {
+      display: block;
+      padding: 5px 0 5px 14px;
+      margin-left: -1px;
+      border-left: 1.5px solid transparent;
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .toc a:hover {
+      color: var(--ink);
+      border-left-color: var(--accent);
+    }
+    .toc-divider {
+      margin: 16px 0 12px;
+      border: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .toc-ext {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .toc-ext:hover {
+      text-decoration: underline;
+    }
+
+    /* Prose */
+    .doc-body section {
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 84px;
+    }
+    .doc-body section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+    .doc-body h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .doc-body p {
+      margin: 0 0 14px;
+    }
+    .doc-body p:last-child {
+      margin-bottom: 0;
+    }
+    .doc-body ul {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+    }
+    .doc-body ul:last-child {
+      margin-bottom: 0;
+    }
+    .doc-body li {
+      margin-bottom: 8px;
+    }
+    .doc-body li:last-child {
+      margin-bottom: 0;
+    }
+    .doc-body strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    a.text-link {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    a.text-link:hover {
+      color: var(--accent);
+    }
+
+    /* Editorial note */
+    .note {
+      margin: 18px 0 0;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border-left: 2.5px solid var(--accent);
+      font-size: 14px;
+      color: var(--ink-body);
+    }
+
+    /* Contact definition list */
+    .contact-list {
+      margin: 18px 0 0;
+      padding: 16px 20px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      row-gap: 8px;
+      column-gap: 16px;
+      font-size: 14px;
+    }
+    .contact-list dt {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+    .contact-list dd {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .site-footer a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .site-footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 840px) {
+      .page { padding: 36px 20px 64px; }
+      .doc-header { margin-bottom: 32px; padding-bottom: 22px; }
+      .doc-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .toc { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner { padding: 12px 16px; }
+      .site-nav { gap: 14px; }
+      .contact-list {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+      }
+      .contact-list dd { margin-bottom: 8px; }
+      .contact-list dd:last-child { margin-bottom: 0; }
+    }
+
+    @media print {
+      .site-header, .toc { display: none; }
+      .page { padding: 0; }
+      .doc-grid { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="privacy-policy.html">
+        <img class="brand-logo" src="foodaware-logo.png" alt="Logo FoodAware" width="28" height="28" />
+        <span>FoodAware</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi dokumen">
+        <a href="privacy-policy.html" class="active">Kebijakan Privasi</a>
+        <a href="delete-account.html">Penghapusan Akun</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="doc-header">
+      <h1>Kebijakan Privasi</h1>
+      <p class="doc-meta">Terakhir diperbarui 27 November 2026 &middot; Berlaku untuk aplikasi Android FoodAware</p>
+    </div>
+
+    <div class="doc-grid">
+      <aside class="toc" aria-label="Daftar isi">
+        <p class="toc-title">Daftar Isi</p>
+        <ol>
+          <li><a href="#pendahuluan">1. Pendahuluan</a></li>
+          <li><a href="#data">2. Informasi yang Dikumpulkan</a></li>
+          <li><a href="#penggunaan">3. Penggunaan Data</a></li>
+          <li><a href="#izin">4. Izin Perangkat</a></li>
+          <li><a href="#pihak-ketiga">5. Layanan Pihak Ketiga</a></li>
+          <li><a href="#retensi">6. Retensi &amp; Penghapusan</a></li>
+          <li><a href="#privasi-anak">7. Privasi Anak</a></li>
+          <li><a href="#kontak">8. Perubahan &amp; Kontak</a></li>
+        </ol>
+        <hr class="toc-divider" />
+        <a class="toc-ext" href="delete-account.html">Panduan Hapus Akun &rarr;</a>
+      </aside>
+
+      <article class="doc-body">
+        <section id="pendahuluan">
+          <h2>1. Pendahuluan</h2>
+          <p>
+            <strong>FoodAware</strong> adalah aplikasi manajemen stok bahan makanan pribadi yang membantu pengguna
+            mencatat inventaris bahan makanan, memantau tanggal kedaluwarsa, dan menemukan rekomendasi resep.
+            Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan, dan menghapus
+            informasi Anda saat menggunakan aplikasi FoodAware.
+          </p>
+        </section>
+
+        <section id="data">
+          <h2>2. Informasi yang Kami Kumpulkan</h2>
+          <p>Kami hanya mengumpulkan data yang Anda berikan secara langsung untuk menjalankan fitur inti aplikasi:</p>
+          <ul>
+            <li><strong>Informasi Akun:</strong> Nama lengkap, alamat email, kata sandi (terenkripsi), dan pengenal unik pengguna (User ID).</li>
+            <li><strong>Konten Pengguna (Data Stok):</strong> Nama bahan makanan, jumlah, satuan, kategori, lokasi penyimpanan, tanggal beli, tanggal kedaluwarsa, status konsumsi, dan catatan pribadi.</li>
+            <li><strong>Foto Bahan Makanan (Opsional):</strong> Gambar yang Anda pilih dari kamera atau galeri untuk melampirkan foto pada item stok makanan atau foto profil.</li>
+          </ul>
+        </section>
+
+        <section id="penggunaan">
+          <h2>3. Bagaimana Kami Menggunakan Data Anda</h2>
+          <ul>
+            <li>Membuat, mengautentikasi, dan mengelola akun pengguna Anda.</li>
+            <li>Menyimpan dan menyinkronkan daftar stok bahan makanan serta foto milik Anda secara privat.</li>
+            <li>Menjadwalkan pengingat lokal di perangkat sebelum bahan makanan mendekati tanggal kedaluwarsa.</li>
+            <li>Menampilkan rekomendasi resep yang relevan berdasarkan stok bahan yang Anda miliki.</li>
+          </ul>
+          <p class="note">
+            FoodAware <strong>tidak</strong> menampilkan iklan pihak ketiga dan <strong>tidak pernah</strong> menjual,
+            menyewakan, atau membagikan data pribadi Anda untuk tujuan pemasaran atau pelacakan lintas aplikasi.
+          </p>
+        </section>
+
+        <section id="izin">
+          <h2>4. Izin Perangkat yang Diminta</h2>
+          <ul>
+            <li><strong>Kamera &amp; Galeri Foto:</strong> Bersifat opsional, hanya digunakan saat Anda memilih untuk mengambil atau mengunggah foto profil atau foto bahan makanan.</li>
+            <li><strong>Notifikasi:</strong> Bersifat opsional, digunakan untuk menampilkan pengingat kedaluwarsa yang dijadwalkan secara lokal di perangkat Anda (tanpa push notification dari server).</li>
+          </ul>
+        </section>
+
+        <section id="pihak-ketiga">
+          <h2>5. Layanan Pihak Ketiga &amp; Keamanan Data</h2>
+          <p>FoodAware menggunakan penyedia infrastruktur tepercaya untuk menyimpan dan memproses data secara aman:</p>
+          <ul>
+            <li><strong>Google Firebase Authentication:</strong> Mengelola registrasi, login, reset kata sandi, dan verifikasi identitas akun.</li>
+            <li><strong>Supabase (PostgreSQL &amp; Private Storage):</strong> Menyimpan data profil, daftar stok makanan, dan foto bahan makanan secara privat dengan kebijakan akses berbasis identitas pengguna (Row-Level Security).</li>
+          </ul>
+          <p>
+            Seluruh pengiriman data antara aplikasi FoodAware dan server dilakukan melalui koneksi terenkripsi (HTTPS/TLS).
+          </p>
+        </section>
+
+        <section id="retensi">
+          <h2>6. Retensi &amp; Penghapusan Data</h2>
+          <p>
+            Data Anda disimpan selama akun Anda aktif. Anda dapat menghapus akun dan seluruh data Anda secara permanen
+            kapan saja langsung melalui aplikasi pada menu <strong>Profil &rarr; Kata Sandi &amp; Keamanan &rarr; Hapus Akun</strong>.
+          </p>
+          <p>
+            Saat akun dihapus, seluruh data berikut akan dihapus secara permanen dan tidak dapat dipulihkan:
+            akun autentikasi Firebase, profil pengguna, pengaturan akun, daftar stok bahan makanan, serta seluruh foto
+            yang diunggah ke penyimpanan cloud.
+          </p>
+          <p>
+            Untuk panduan lengkap atau permintaan penghapusan akun melalui web, kunjungi halaman
+            <a class="text-link" href="delete-account.html">Penghapusan Akun FoodAware</a>.
+          </p>
+        </section>
+
+        <section id="privasi-anak">
+          <h2>7. Privasi Anak</h2>
+          <p>
+            FoodAware tidak ditujukan untuk anak-anak di bawah usia 13 tahun. Kami tidak secara sengaja mengumpulkan
+            informasi pribadi dari anak-anak di bawah usia 13 tahun. Jika Anda mengetahui adanya data anak di bawah
+            usia tersebut yang terdaftar, hubungi kami agar kami segera menghapusnya.
+          </p>
+        </section>
+
+        <section id="kontak">
+          <h2>8. Perubahan Kebijakan &amp; Kontak</h2>
+          <p>
+            Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Perubahan akan ditampilkan pada halaman ini
+            dengan tanggal pembaruan terbaru. Jika Anda memiliki pertanyaan mengenai Kebijakan Privasi ini, silakan hubungi
+            pengembang FoodAware:
+          </p>
+          <dl class="contact-list">
+            <dt>Pengembang</dt>
+            <dd>SI24A Developer</dd>
+            <dt>Email</dt>
+            <dd>
+              <a class="text-link" href="mailto:arnoldrambing2024@gmail.com?subject=Pertanyaan%20Privasi%20FoodAware">
+                arnoldrambing2024@gmail.com
+              </a>
+            </dd>
+          </dl>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 FoodAware &middot; SI24A Developer</span>
+    <a href="delete-account.html">Penghapusan Akun</a>
+  </footer>
+</body>
+</html>
