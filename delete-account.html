@@ -4,25 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Penghapusan Akun — FoodAware</title>
-  <meta name="description" content="Panduan resmi penghapusan akun dan data pengguna aplikasi Android FoodAware oleh SI24A Developer." />
-  <link rel="icon" type="image/png" href="foodaware-logo.png" />
+  <meta name="description" content="Panduan resmi penghapusan akun dan data pengguna aplikasi Android FoodAware yang diterbitkan oleh SI24A Developer." />
+  <link rel="icon" type="image/png" href="./foodaware-logo.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="./foodaware-logo.png?v=2" />
+  <link rel="apple-touch-icon" href="./foodaware-logo.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-subtle: #f8f7f4;
-      --ink: #161615;
-      --ink-body: #33322f;
-      --ink-secondary: #62605a;
-      --ink-muted: #8a8780;
-      --rule: #e7e4dc;
-      --accent: #9a7230;
-      --accent-soft: #f5efe3;
+      --obsidian: #0f1213;
+      --obsidian-soft: #1a1f21;
+      --obsidian-border: #262c2f;
+      --gold: #c99f53;
+      --gold-dark: #946d2b;
+      --gold-tint: #f8f3e8;
+      --canvas: #f4f3ef;
+      --paper: #ffffff;
+      --ink: #151718;
+      --ink-body: #323537;
+      --ink-secondary: #5f6468;
+      --ink-muted: #84898e;
+      --rule: #e4e1d8;
+      --rule-light: #efede6;
       --danger: #b42318;
-      --danger-bg: #fdf6f6;
-      --danger-rule: #f0d4d2;
+      --danger-bg: #fdf4f4;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -31,7 +37,7 @@
     body {
       margin: 0;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: var(--canvas);
       color: var(--ink-body);
       font-size: 15px;
       line-height: 1.72;
@@ -39,19 +45,18 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* Header */
+    /* Solid dark header matching logo */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--rule);
+      z-index: 20;
+      background: var(--obsidian);
+      border-bottom: 1px solid var(--obsidian-border);
     }
     .header-inner {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 13px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -62,14 +67,14 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--ink);
+      color: #ffffff;
       font-weight: 700;
-      font-size: 15.5px;
+      font-size: 16px;
       letter-spacing: -0.02em;
     }
     .brand-logo {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 7px;
       object-fit: cover;
       display: block;
@@ -78,165 +83,174 @@
     .site-nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 6px;
     }
     .site-nav a {
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 500;
-      color: var(--ink-secondary);
-      padding: 4px 0;
-      border-bottom: 1.5px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      color: #a6adb2;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
     }
     .site-nav a:hover {
-      color: var(--ink);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
     }
     .site-nav a.active {
-      color: var(--ink);
+      color: #ffffff;
+      background: var(--obsidian-soft);
       font-weight: 600;
-      border-bottom-color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--obsidian-border);
     }
 
-    /* Page layout */
-    .page {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 56px 24px 88px;
-    }
-
-    .doc-header {
-      max-width: 680px;
-      padding-bottom: 28px;
+    /* Document title band */
+    .doc-banner {
+      background: var(--paper);
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 44px;
     }
-    .doc-header h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 4.2vw, 36px);
+    .doc-banner-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px 32px;
+    }
+    .doc-banner h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 34px);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      line-height: 1.18;
       color: var(--ink);
     }
-    .doc-meta {
-      margin: 0;
+    .doc-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
       font-size: 13.5px;
       color: var(--ink-secondary);
     }
+    .doc-meta-row span strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
 
-    .doc-grid {
+    /* Main workspace */
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
       display: grid;
-      grid-template-columns: 200px minmax(0, 640px);
-      gap: 56px;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 32px;
       align-items: start;
     }
 
-    /* Sticky table of contents */
+    /* Sticky TOC */
     .toc {
       position: sticky;
-      top: 84px;
+      top: 82px;
     }
     .toc-title {
-      margin: 0 0 12px;
-      font-size: 12px;
-      font-weight: 600;
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--ink-muted);
-      letter-spacing: 0.02em;
     }
     .toc ol {
       list-style: none;
       margin: 0;
       padding: 0;
-      border-left: 1px solid var(--rule);
+      border-left: 2px solid var(--rule);
     }
-    .toc li {
-      margin: 0;
-    }
+    .toc li { margin: 0; }
     .toc a {
       display: block;
-      padding: 5px 0 5px 14px;
-      margin-left: -1px;
-      border-left: 1.5px solid transparent;
+      padding: 6px 0 6px 14px;
+      margin-left: -2px;
+      border-left: 2px solid transparent;
       text-decoration: none;
       font-size: 13px;
-      line-height: 1.45;
+      line-height: 1.4;
       color: var(--ink-secondary);
       transition: color 0.15s ease, border-color 0.15s ease;
     }
     .toc a:hover {
       color: var(--ink);
-      border-left-color: var(--accent);
+      border-left-color: var(--gold);
     }
-    .toc-divider {
-      margin: 16px 0 12px;
-      border: 0;
+    .toc-cross {
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid var(--rule);
     }
-    .toc-ext {
-      display: inline-block;
+    .toc-cross a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      margin: 0;
+      border: 0;
       font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
+      font-weight: 600;
+      color: var(--gold-dark);
     }
-    .toc-ext:hover {
-      text-decoration: underline;
+    .toc-cross a:hover {
+      color: var(--ink);
+      border: 0;
     }
 
-    /* Prose */
-    .doc-body section {
-      padding-bottom: 32px;
-      margin-bottom: 32px;
-      border-bottom: 1px solid var(--rule);
+    /* Unified solid document sheet */
+    .doc-sheet {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 40px 44px;
+      box-shadow: 0 1px 3px rgba(15, 18, 19, 0.04);
+    }
+    .doc-sheet section {
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule-light);
       scroll-margin-top: 84px;
     }
-    .doc-body section:last-of-type {
+    .doc-sheet section:last-of-type {
       border-bottom: none;
       padding-bottom: 0;
       margin-bottom: 0;
     }
-    .doc-body h2 {
+    .doc-sheet h2 {
       margin: 0 0 12px;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.35;
       color: var(--ink);
     }
-    .doc-body p {
-      margin: 0 0 14px;
+    .doc-sheet p {
+      margin: 0 0 12px;
     }
-    .doc-body p:last-child {
+    .doc-sheet p:last-child {
       margin-bottom: 0;
     }
-    .doc-body ul {
-      margin: 10px 0 14px;
+    .doc-sheet ul {
+      margin: 10px 0 12px;
       padding-left: 20px;
     }
-    .doc-body ul:last-child {
+    .doc-sheet ul:last-child {
       margin-bottom: 0;
     }
-    .doc-body li {
+    .doc-sheet li {
       margin-bottom: 8px;
     }
-    .doc-body li:last-child {
+    .doc-sheet li:last-child {
       margin-bottom: 0;
     }
-    .doc-body strong {
+    .doc-sheet strong {
       color: var(--ink);
       font-weight: 600;
-    }
-
-    a.text-link {
-      color: var(--ink);
-      font-weight: 500;
-      text-decoration: underline;
-      text-decoration-color: var(--accent);
-      text-underline-offset: 3px;
-    }
-    a.text-link:hover {
-      color: var(--accent);
     }
 
     /* Ordered steps */
@@ -245,7 +259,7 @@
       counter-reset: step;
       margin: 16px 0 0;
       padding: 0;
-      border-top: 1px solid var(--rule);
+      border-top: 1px solid var(--rule-light);
     }
     .steps li {
       counter-increment: step;
@@ -254,29 +268,31 @@
       gap: 12px;
       padding: 13px 0;
       margin: 0;
-      border-bottom: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule-light);
     }
     .steps li::before {
       content: counter(step) ".";
-      font-weight: 600;
-      color: var(--ink-muted);
+      font-weight: 700;
+      color: var(--gold-dark);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Editorial notes */
+    /* Subtle callouts */
     .note {
-      margin: 18px 0 0;
-      padding: 12px 16px;
-      background: var(--bg-subtle);
-      border-left: 2.5px solid var(--accent);
+      margin: 16px 0 0;
+      padding: 13px 16px;
+      background: var(--gold-tint);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 6px 6px 0;
       font-size: 14px;
       color: var(--ink-body);
     }
     .note-danger {
       margin: 18px 0 0;
-      padding: 12px 16px;
+      padding: 13px 16px;
       background: var(--danger-bg);
-      border-left: 2.5px solid var(--danger);
+      border-left: 3px solid var(--danger);
+      border-radius: 0 6px 6px 0;
       font-size: 14px;
       color: #6e1c16;
     }
@@ -284,36 +300,64 @@
       color: var(--danger);
     }
 
-    /* Contact definition list (matching privacy-policy.html) */
-    .contact-list {
+    /* Structured publisher & developer contact block */
+    .info-panel {
       margin: 18px 0 14px;
-      padding: 16px 20px;
-      background: var(--bg-subtle);
+      background: var(--canvas);
       border: 1px solid var(--rule);
       border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .info-list {
+      margin: 0;
       display: grid;
-      grid-template-columns: 110px 1fr;
-      row-gap: 8px;
-      column-gap: 16px;
+      grid-template-columns: 140px 1fr;
+      row-gap: 6px;
+      column-gap: 14px;
       font-size: 14px;
     }
-    .contact-list dt {
+    .info-list dt {
       color: var(--ink-secondary);
       font-weight: 500;
     }
-    .contact-list dd {
+    .info-list dd {
       margin: 0;
       color: var(--ink);
       font-weight: 600;
       word-break: break-word;
     }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--obsidian);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .btn-action:hover {
+      background: #272d30;
+    }
 
     /* Footer */
     .site-footer {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 24px 48px;
       border-top: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -322,40 +366,44 @@
       font-size: 13px;
       color: var(--ink-muted);
     }
-    .site-footer a {
+    .footer-inner a {
       color: var(--ink-secondary);
+      font-weight: 500;
       text-decoration: none;
     }
-    .site-footer a:hover {
+    .footer-inner a:hover {
       color: var(--ink);
       text-decoration: underline;
     }
 
-    @media (max-width: 840px) {
-      .page { padding: 36px 20px 64px; }
-      .doc-header { margin-bottom: 32px; padding-bottom: 22px; }
-      .doc-grid {
+    @media (max-width: 860px) {
+      .page {
         grid-template-columns: 1fr;
-        gap: 0;
+        padding: 24px 18px 56px;
       }
       .toc { display: none; }
+      .doc-banner-inner { padding: 30px 18px 24px; }
+      .doc-sheet { padding: 28px 24px; }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
       .header-inner { padding: 12px 16px; }
-      .site-nav { gap: 14px; }
-      .contact-list {
+      .site-nav a { padding: 6px 9px; font-size: 13px; }
+      .doc-sheet { padding: 22px 18px; border-radius: 8px; }
+      .info-list {
         grid-template-columns: 1fr;
-        row-gap: 4px;
+        row-gap: 2px;
       }
-      .contact-list dd { margin-bottom: 8px; }
-      .contact-list dd:last-child { margin-bottom: 0; }
+      .info-list dd { margin-bottom: 8px; }
+      .info-list dd:last-child { margin-bottom: 0; }
+      .btn-action { width: 100%; }
     }
 
     @media print {
-      .site-header, .toc { display: none; }
-      .page { padding: 0; }
-      .doc-grid { display: block; }
+      .site-header, .toc, .btn-action { display: none; }
+      body { background: #ffffff; }
+      .page { display: block; padding: 0; }
+      .doc-sheet { border: none; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
@@ -363,7 +411,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="privacy-policy.html">
-        <img class="brand-logo" src="foodaware-logo.png" alt="Logo FoodAware" width="28" height="28" />
+        <img class="brand-logo" src="./foodaware-logo.png?v=2" alt="Logo FoodAware" width="30" height="30" />
         <span>FoodAware</span>
       </a>
       <nav class="site-nav" aria-label="Navigasi dokumen">
@@ -373,85 +421,93 @@
     </div>
   </header>
 
-  <main class="page">
-    <div class="doc-header">
+  <div class="doc-banner">
+    <div class="doc-banner-inner">
       <h1>Penghapusan Akun</h1>
-      <p class="doc-meta">Panduan resmi penghapusan akun &middot; Berlaku untuk aplikasi Android FoodAware</p>
+      <div class="doc-meta-row">
+        <span>Panduan Resmi Penghapusan Data</span>
+        <span>Aplikasi: <strong>FoodAware (Android)</strong></span>
+        <span>Publisher: <strong>SI24A Developer</strong></span>
+      </div>
     </div>
+  </div>
 
-    <div class="doc-grid">
-      <aside class="toc" aria-label="Daftar isi">
-        <p class="toc-title">Daftar Isi</p>
-        <ol>
-          <li><a href="#dalam-aplikasi">1. Hapus di Dalam Aplikasi</a></li>
-          <li><a href="#melalui-email">2. Permintaan via Email</a></li>
-          <li><a href="#cakupan-data">3. Data yang Dihapus</a></li>
+  <main class="page">
+    <aside class="toc" aria-label="Daftar isi">
+      <p class="toc-title">Daftar Isi</p>
+      <ol>
+        <li><a href="#dalam-aplikasi">1. Hapus di Dalam Aplikasi</a></li>
+        <li><a href="#melalui-email">2. Permintaan via Email</a></li>
+        <li><a href="#cakupan-data">3. Data yang Dihapus</a></li>
+      </ol>
+      <div class="toc-cross">
+        <a href="privacy-policy.html">&larr; Kebijakan Privasi</a>
+      </div>
+    </aside>
+
+    <article class="doc-sheet">
+      <section id="dalam-aplikasi">
+        <h2>1. Hapus Akun di Dalam Aplikasi (Instan)</h2>
+        <p>Anda dapat menghapus akun dan seluruh data Anda secara langsung tanpa menunggu persetujuan:</p>
+        <ol class="steps">
+          <li>Buka aplikasi <strong>FoodAware</strong> dan masuk ke akun Anda.</li>
+          <li>Buka tab <strong>Profil</strong> di menu bagian bawah.</li>
+          <li>Pilih menu <strong>Kata Sandi &amp; Keamanan</strong>, lalu pilih <strong>Hapus Akun</strong>.</li>
+          <li>Masukkan kata sandi akun Anda untuk verifikasi keamanan, lalu pilih <strong>Hapus Permanen</strong>.</li>
         </ol>
-        <hr class="toc-divider" />
-        <a class="toc-ext" href="privacy-policy.html">&larr; Kebijakan Privasi</a>
-      </aside>
+        <p class="note-danger">
+          <strong>Perhatian:</strong> Penghapusan akun bersifat permanen. Setelah dikonfirmasi, seluruh data Anda akan langsung dihapus dan tidak dapat dipulihkan.
+        </p>
+      </section>
 
-      <article class="doc-body">
-        <section id="dalam-aplikasi">
-          <h2>1. Hapus Akun di Dalam Aplikasi (Instan)</h2>
-          <p>Anda dapat menghapus akun dan seluruh data Anda secara langsung tanpa menunggu persetujuan:</p>
-          <ol class="steps">
-            <li>Buka aplikasi <strong>FoodAware</strong> dan masuk ke akun Anda.</li>
-            <li>Buka tab <strong>Profil</strong> di menu bagian bawah.</li>
-            <li>Pilih menu <strong>Kata Sandi &amp; Keamanan</strong>, lalu pilih <strong>Hapus Akun</strong>.</li>
-            <li>Masukkan kata sandi akun Anda untuk verifikasi keamanan, lalu pilih <strong>Hapus Permanen</strong>.</li>
-          </ol>
-          <p class="note-danger">
-            <strong>Perhatian:</strong> Penghapusan akun bersifat permanen. Setelah dikonfirmasi, seluruh data Anda akan langsung dihapus dan tidak dapat dipulihkan.
-          </p>
-        </section>
-
-        <section id="melalui-email">
-          <h2>2. Permintaan Hapus Akun melalui Email</h2>
-          <p>
-            Jika Anda sudah menghapus (uninstall) aplikasi FoodAware atau mengalami kendala saat masuk ke akun,
-            Anda dapat mengajukan permintaan penghapusan akun melalui email kepada pengembang:
-          </p>
-          <dl class="contact-list">
-            <dt>Pengembang</dt>
+      <section id="melalui-email">
+        <h2>2. Permintaan Hapus Akun melalui Email</h2>
+        <p>
+          Jika Anda sudah menghapus (uninstall) aplikasi FoodAware atau mengalami kendala saat masuk ke akun,
+          Anda dapat mengajukan permintaan penghapusan akun kepada pengembang melalui email berikut:
+        </p>
+        <div class="info-panel">
+          <dl class="info-list">
+            <dt>Publisher</dt>
             <dd>SI24A Developer</dd>
-            <dt>Email</dt>
-            <dd>
-              <a class="text-link" href="mailto:arnoldrambing2024@gmail.com?subject=Permintaan%20Hapus%20Akun%20FoodAware">
-                arnoldrambing2024@gmail.com
-              </a>
-            </dd>
-            <dt>Subjek</dt>
+            <dt>Email Pengembang</dt>
+            <dd>arnoldrambing2024@gmail.com</dd>
+            <dt>Subjek Email</dt>
             <dd>Permintaan Hapus Akun FoodAware</dd>
           </dl>
-          <p>
-            Sertakan <strong>alamat email akun</strong> yang terdaftar di aplikasi FoodAware. Kami akan memproses
-            permintaan penghapusan akun dan data Anda maksimal dalam waktu <strong>7 hari kerja</strong> setelah
-            verifikasi kepemilikan email selesai.
-          </p>
-        </section>
+          <a class="btn-action" href="mailto:arnoldrambing2024@gmail.com?subject=Permintaan%20Hapus%20Akun%20FoodAware">
+            Ajukan via Email
+          </a>
+        </div>
+        <p>
+          Sertakan <strong>alamat email akun</strong> yang terdaftar di aplikasi FoodAware. Pengembang akan memproses
+          permintaan penghapusan akun dan data Anda maksimal dalam waktu <strong>7 hari kerja</strong> setelah
+          verifikasi kepemilikan email selesai.
+        </p>
+      </section>
 
-        <section id="cakupan-data">
-          <h2>3. Data yang Akan Dihapus</h2>
-          <p>Ketika akun Anda dihapus, seluruh data berikut akan dihapus secara permanen dari sistem kami:</p>
-          <ul>
-            <li>Akun autentikasi (email, User ID, dan kredensial) pada Firebase Authentication.</li>
-            <li>Data profil pengguna (nama lengkap, foto profil) dan pengaturan aplikasi di database Supabase.</li>
-            <li>Seluruh daftar stok bahan makanan beserta catatannya.</li>
-            <li>Seluruh file foto profil dan foto bahan makanan yang pernah Anda unggah ke penyimpanan cloud (Supabase Storage).</li>
-            <li>Seluruh jadwal pengingat kedaluwarsa lokal pada perangkat (jika dihapus dari dalam aplikasi).</li>
-          </ul>
-          <p class="note">
-            <strong>Data yang disimpan setelah penghapusan:</strong> Tidak ada data pribadi yang dipertahankan setelah proses penghapusan selesai.
-          </p>
-        </section>
-      </article>
-    </div>
+      <section id="cakupan-data">
+        <h2>3. Data yang Akan Dihapus</h2>
+        <p>Ketika akun Anda dihapus, seluruh data berikut akan dihapus secara permanen dari sistem kami:</p>
+        <ul>
+          <li>Akun autentikasi (email, User ID, dan kredensial) pada Firebase Authentication.</li>
+          <li>Data profil pengguna (nama lengkap, foto profil) dan pengaturan aplikasi di database Supabase.</li>
+          <li>Seluruh daftar stok bahan makanan beserta catatannya.</li>
+          <li>Seluruh file foto profil dan foto bahan makanan yang pernah Anda unggah ke penyimpanan cloud (Supabase Storage).</li>
+          <li>Seluruh jadwal pengingat kedaluwarsa lokal pada perangkat (jika dihapus dari dalam aplikasi).</li>
+        </ul>
+        <p class="note">
+          <strong>Data yang disimpan setelah penghapusan:</strong> Tidak ada data pribadi yang dipertahankan setelah proses penghapusan selesai.
+        </p>
+      </section>
+    </article>
   </main>
 
   <footer class="site-footer">
-    <span>&copy; 2026 FoodAware &middot; SI24A Developer</span>
-    <a href="privacy-policy.html">Kebijakan Privasi</a>
+    <div class="footer-inner">
+      <span>&copy; 2026 FoodAware &middot; Publisher: SI24A Developer</span>
+      <a href="privacy-policy.html">Kebijakan Privasi</a>
+    </div>
   </footer>
 </body>
 </html>
