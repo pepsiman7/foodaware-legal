@@ -314,74 +314,123 @@
       color: var(--gold);
     }
 
-    /* Understated callouts */
+    /* Bespoke editorial callout cards (inset accent rule) */
     .note {
-      margin-top: 16px;
-      padding: 13px 16px;
-      border-radius: 6px;
+      position: relative;
+      margin-top: 18px;
+      padding: 15px 18px 15px 24px;
+      border-radius: 10px;
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.62;
+      box-shadow: 0 1px 2px rgba(15, 19, 21, 0.03);
+    }
+    .note::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 13px;
+      bottom: 13px;
+      width: 2.5px;
+      border-radius: 99px;
     }
     .note-fresh {
-      background: var(--fresh-bg);
-      border-left: 2.5px solid var(--fresh-line);
-      color: var(--fresh-ink);
+      background: #f7faf8;
+      border: 1px solid #dce8e0;
+      color: #17462f;
+    }
+    .note-fresh::before {
+      background: #1f7a4c;
     }
     .note-fresh strong {
-      color: var(--fresh-ink);
+      color: #113624;
     }
     .note-danger {
-      background: var(--danger-bg);
-      border-left: 2.5px solid var(--danger-line);
-      color: var(--danger-ink);
+      background: #fdf8f8;
+      border: 1px solid #efdddd;
+      color: #742525;
+    }
+    .note-danger::before {
+      background: #b83232;
     }
     .note-danger strong {
-      color: var(--danger-ink);
+      color: #5c1b1b;
     }
 
-    /* Contact block — refined warm stone */
+    /* Contact card — tactile warm paper with signature gold hairline */
     .contact-row {
-      margin-top: 16px;
-      padding: 18px 20px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      position: relative;
+      margin-top: 18px;
+      padding: 20px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+      border: 1px solid #e6e2d9;
+      border-radius: 12px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 1px 2px rgba(15, 19, 21, 0.04),
+        0 8px 20px -10px rgba(15, 19, 21, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
+      overflow: hidden;
+    }
+    .contact-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22px;
+      width: 40px;
+      height: 2px;
+      background: var(--gold-accent);
+      border-radius: 0 0 2px 2px;
     }
     .contact-meta {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
     }
     .contact-label {
-      font-size: 12.5px;
-      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #78716c;
     }
     .contact-email {
       font-size: 15px;
       font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--ink);
       word-break: break-all;
     }
     .btn-ink {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: var(--ink);
       color: #ffffff;
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 600;
-      padding: 9px 16px;
-      border-radius: 8px;
-      transition: background 0.15s ease;
+      letter-spacing: -0.005em;
+      padding: 10px 17px;
+      border-radius: 9px;
+      border: 1px solid var(--ink);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 1px 2px rgba(15, 19, 21, 0.14);
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
     }
     .btn-ink:hover {
-      background: #23292d;
+      background: #1b2125;
+      border-color: rgba(197, 159, 84, 0.65);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 4px 12px -4px rgba(15, 19, 21, 0.28);
+      transform: translateY(-1px);
+    }
+    .btn-ink:active {
+      transform: translateY(0);
     }
 
     /* Part 2: Account Deletion header — dignified editorial break */
@@ -422,27 +471,44 @@
       color: var(--danger-line);
     }
 
-    /* Clean numbered steps */
+    /* Clean numbered steps card */
     .steps {
       list-style: none;
-      padding: 0;
-      margin: 14px 0 0;
-      border-top: 1px solid var(--line);
+      padding: 4px 20px;
+      margin: 16px 0 0;
+      background: #faf9f6;
+      border: 1px solid #e7e4dc;
+      border-radius: 12px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 1px 2px rgba(15, 19, 21, 0.03);
     }
     .steps li {
       display: flex;
-      align-items: baseline;
+      align-items: flex-start;
       gap: 14px;
-      padding: 11px 0;
+      padding: 13px 0;
       margin: 0;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid #ece9e1;
+    }
+    .steps li:last-child {
+      border-bottom: none;
     }
     .step-index {
-      font-size: 12.5px;
-      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #dedad0;
+      box-shadow: 0 1px 1px rgba(15, 19, 21, 0.03);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--gold);
-      width: 18px;
       flex-shrink: 0;
     }
 
